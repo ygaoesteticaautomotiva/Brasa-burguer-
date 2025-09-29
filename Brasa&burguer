@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Na Brasa Burger - Hamburgueria Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 1rem 0;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #AF4C0F;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: #AF4C0F;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #FFFFFF;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #D14B00;
+        }
+
+        .btn {
+            background-color: #AF4C0F;
+            color: #FFFFFF;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #D14B00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(175, 76, 15, 0.3);
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #AF4C0F;
+        }
+
+        /* Sobre Nós */
+        #sobre {
+            background-color: #000000;
+            text-align: center;
+        }
+
+        #sobre .sobre-content {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        #sobre p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #FFFFFF;
+        }
+
+        #sobre .historia {
+            background-color: rgba(125, 58, 38, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        #sobre .historia h3 {
+            color: #D14B00;
+            margin-bottom: 1rem;
+        }
+
+        /* Missão, Visão, Valores */
+        #missao-visao-valores {
+            background-color: #000000;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: rgba(125, 58, 38, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #D14B00;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: #AF4C0F;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #FFFFFF;
+            font-size: 1.1rem;
+        }
+
+        /* Cardápio */
+        #cardapio {
+            background-color: #000000;
+        }
+
+        .combo-destaque {
+            text-align: center;
+            margin-bottom: 3rem;
+            background-color: rgba(175, 76, 15, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .combo-destaque h3 {
+            color: #D14B00;
+            font-size: 2rem;
+        }
+
+        .combo-destaque p {
+            font-size: 1.2rem;
+            color: #FFFFFF;
+        }
+
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background-color: rgba(0,0,0,0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #AF4C0F;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateX(5px);
+        }
+
+        .menu-item h4 {
+            color: #D14B00;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item p {
+            color: #7D3A26;
+        }
+
+        /* Embalagens */
+        #embalagens {
+            background-color: #000000;
+            text-align: center;
+        }
+
+        #embalagens .embalagens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .embalagem-item {
+            background-color: rgba(175, 76, 15, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .embalagem-item i {
+            font-size: 4rem;
+            color: #C4221A;
+            margin-bottom: 1rem;
+        }
+
+        .embalagem-item h3 {
+            color: #AF4C0F;
+            margin-bottom: 1rem;
+        }
+
+        /* Contato */
+        #contato {
+            background-color: #000000;
+            text-align: center;
+        }
+
+        .contato-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contato-item {
+            background-color: rgba(125, 58, 38, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contato-item i {
+            font-size: 2rem;
+            color: #D14B00;
+            margin-bottom: 1rem;
+        }
+
+        #mapa {
+            height: 400px;
+            margin-top: 3rem;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000000;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #7D3A26;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Na Brasa Burger</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#missao-visao-valores">Missão & Visão</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#embalagens">Embalagens</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero">
+            <h1>Na Brasa Burger</h1>
+            <p>Onde o fogo encontra o sabor premium</p>
+            <a href="#cardapio" class="btn">Peça Agora</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <div class="sobre-content">
+            <p>A Na Brasa Burger nasceu com o propósito de transformar o simples ato de comer um hambúrguer em uma experiência gastronômica memorável. Nosso posicionamento é claro: somos mais do que uma hamburgueria, somos um espaço de sabor, sofisticação e exclusividade.</p>
+            <p>Enquanto muitas marcas competem apenas por preço, nós escolhemos competir por qualidade, autenticidade e experiência. Cada hambúrguer é preparado na brasa, com ingredientes premium selecionados, cortes nobres de carne, queijos maturados e receitas autorais que elevam o paladar a outro nível.</p>
+            <p>Nosso logo traduz a essência da Sabor & Brasa: o toque artesanal do chef, representado pelo chapéu, unido à força e precisão das facas cruzadas – símbolos da gastronomia de alto padrão. Ele reflete profissionalismo, cuidado e paixão pela brasa.</p>
+            <p>As cores da marca carregam significado profundo:</p>
+            <ul style="text-align: left; max-width: 600px; margin: 1rem auto; color: #7D3A26;">
+                <li><strong>Preto</strong> – sofisticação, elegância e força.</li>
+                <li><strong>Laranja</strong> – fogo, chama da brasa e calor humano que queremos transmitir.</li>
+            </ul>
+            <div class="historia">
+                <h3>Nossa História</h3>
+                <p>A Na Brasa Burger nasceu da paixão por unir tradição e inovação no universo dos hambúrgueres artesanais. Começamos pequenos, com a ideia de resgatar o verdadeiro sabor da carne na brasa, feito de forma artesanal e cuidadosa. Com o tempo, o que era apenas um projeto se transformou em uma marca que representa qualidade, exclusividade e experiência. Cada conquista, cada cliente satisfeito e cada hambúrguer servido reforçam a nossa missão de levar sabor e cuidado em cada detalhe. Hoje, seguimos crescendo sem abrir mão da essência que nos trouxe até aqui: a brasa como símbolo de união, calor humano e sabor incomparável.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Missão, Visão e Valores -->
+    <section id="missao-visao-valores">
+        <h2>Missão, Visão e Valores</h2>
+        <div class="cards-container">
+            <div class="card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Missão</h3>
+                <p>Proporcionar experiências gastronômicas memoráveis por meio de hambúrgueres artesanais preparados na brasa, unindo sabor, sofisticação e cuidado em cada detalhe.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-eye"></i>
+                <h3>Visão</h3>
+                <p>Ser reconhecida como a hamburgueria referência em qualidade, autenticidade e experiência, tornando-se sinônimo de excelência e inovação no segmento.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-heart"></i>
+                <h3>Valores</h3>
+                <p><strong>Qualidade</strong> – ingredientes selecionados e preparo artesanal.<br>
+                <strong>Autenticidade</strong> – receitas autorais que traduzem nossa essência.<br>
+                <strong>Cuidado</strong> – atenção em cada etapa, do atendimento à entrega.<br>
+                <strong>Paixão pela Brasa</strong> – fogo como símbolo de sabor, calor humano e tradição.<br>
+                <strong>Excelência</strong> – buscar sempre superar expectativas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section id="cardapio">
+        <h2>Cardápio</h2>
+        <div class="combo-destaque">
+            <h3>Combo Promocional: Brasa Clássica</h3>
+            <p>Hambúrguer premium na brasa + batatas rústicas + refrigerante. R$ 45,90</p>
+            <a href="#" class="btn">Adicionar ao Carrinho</a>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item">
+                <h4>Clássico na Brasa</h4>
+                <p>Carne premium grelhada, queijo cheddar maturado, alface, tomate e molho especial. R$ 32,00</p>
+            </div>
+            <div class="menu-item">
+                <h4>Defumado Exclusivo</h4>
+                <p>Corte nobre defumado, bacon crocante, cebola caramelizada e queijo provolone. R$ 38,00</p>
+            </div>
+            <div class="menu-item">
+                <h4>Vegetariano na Brasa</h4>
+                <p>Hambúrguer vegetal grelhado, abacate, rúcula e molho de ervas. R$ 28,00</p>
+            </div>
+            <div class="menu-item">
+                <h4>Supremo Flamejante</h4>
+                <p>Dupla de carnes, queijo azul, pimenta e toque de fogo. R$ 42,00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Embalagens -->
+    <section id="embalagens">
+        <h2>Embalagens</h2>
+        <p>Nossas embalagens foram pensadas para ir além da praticidade: elas são uma extensão da marca. Cada caixa, copo e sacola reforça nosso cuidado com o cliente, destacando a identidade visual e garantindo que a experiência Na Brasa Burger esteja presente desde o primeiro contato até o último detalhe da refeição.</p>
+        <div class="embalagens-grid">
+            <div class="embalagem-item">
+                <i class="fas fa-box"></i>
+                <h3>Caixas Premium</h3>
+                <p>Design robusto e térmico para manter o calor da brasa.</p>
+            </div>
+            <div class="embalagem-item">
+                <i class="fas fa-glass-whiskey"></i>
+                <h3>Copos Personalizados</h3>
+                <p>Com logo em relevo e cores vibrantes para bebidas refrescantes.</p>
+            </div>
+            <div class="embalagem-item">
+                <i class="fas fa-shopping-bag"></i>
+                <h3>Sacolas Ecológicas</h3>
+                <p>Material sustentável com toques de laranja e preto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <h2>Contato</h2>
+        <div class="contato-info">
+            <div class="contato-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Endereço</h3>
+                <p>Rua das Brasas, 123<br>Centro, São Paulo - SP</p>
+            </div>
+            <div class="contato-item">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <p>(11) 99999-9999<br>Peça pelo app agora!</p>
+            </div>
+            <div class="cont
